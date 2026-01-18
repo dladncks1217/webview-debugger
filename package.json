@@ -4,9 +4,13 @@
   "private": true,
   "description": "Remote webview debugging tool with CDP relay",
   "scripts": {
-    "dev": "pnpm --filter webview-debug dev & pnpm --filter ui dev",
+    "dev": "docker-compose up -d redis && pnpm --filter webview-debug dev & pnpm --filter ui dev",
+    "dev:server": "docker-compose up -d redis && pnpm --filter webview-debug dev",
     "build": "pnpm --filter webview-debug build && pnpm --filter ui build",
-    "start": "pnpm --filter webview-debug start"
+    "start": "docker-compose up -d redis && pnpm --filter webview-debug start",
+    "redis:up": "docker-compose up -d redis",
+    "redis:down": "docker-compose down redis",
+    "redis:logs": "docker-compose logs -f redis"
   },
   "devDependencies": {
     "typescript": "^5.3.3",

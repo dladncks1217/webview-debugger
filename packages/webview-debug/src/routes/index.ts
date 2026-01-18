@@ -4,6 +4,7 @@ import handlebars from "handlebars";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { sessions } from "../session";
+import { redis } from "../redis";
 
 const router: IRouter = Router();
 
@@ -76,12 +77,19 @@ router.get("/json/version", (req, res) => {
 });
 
 // DevTools 페이지 제공 - 커스텀 UI (별도 origin에서 직접 접근)
-router.get("/devtools/:sessionId", (req, res) => {
+router.get("/devtools/:sessionId", async (req, res) => {
   const { sessionId } = req.params;
   const session = sessions.get(sessionId);
 
+  // 세션이 없어도 Redis에 데이터가 있으면 접근 허용
   if (!session) {
-    return res.status(404).send("Session not found");
+    const hasNetworkData = await redis.exists(
+      `session:${sessionId}:network:list`
+    );
+    const hasConsoleData = await redis.exists(`session:${sessionId}:console`);
+    if (!hasNetworkData && !hasConsoleData) {
+      return res.status(404).send("Session not found");
+    }
   }
 
   const port = process.env.PORT || 3001;
