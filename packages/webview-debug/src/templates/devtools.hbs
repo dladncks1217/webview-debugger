@@ -1,0 +1,53 @@
+<html>
+  <head>
+    <title>WebView Debugger - {{sessionId}}</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css" />
+
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-left">
+          <h1>WebView Debugger</h1>
+          <div class="status disconnected" id="status">
+            연결 대기 중...
+          </div>
+        </div>
+        <div style="font-size: 11px; color: #858585;">
+          세션:
+          {{sessionIdShort}}...
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="console">Console</button>
+        <button class="tab" data-tab="network">Network</button>
+      </div>
+      <div class="content">
+        <div class="tab-panel active" id="console-panel">
+          <div class="console" id="console">
+            <div class="empty-state" id="console-empty">
+              <h2>Console</h2>
+              <p>WebView에서 연결되면 콘솔 로그가 여기에 표시됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="network-panel">
+          <div class="empty-state" id="network-empty">
+            <h2>Network</h2>
+            <p>WebView에서 연결되면 네트워크 요청이 여기에 표시됩니다.</p>
+          </div>
+          <div id="network" style="padding: 0;"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.DEBUG_SESSION_ID = '{{sessionId}}'; window.DEBUG_PORT =
+      {{port}};
+    </script>
+    <script src="/static/devtools.js"></script>
+
+  </body>
+</html>

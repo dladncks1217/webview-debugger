@@ -1,0 +1,15 @@
+{
+  "name": "webview-debugging-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote webview debugging tool with CDP relay",
+  "scripts": {
+    "dev": "pnpm --filter webview-debug dev & pnpm --filter ui dev",
+    "build": "pnpm --filter webview-debug build && pnpm --filter ui build",
+    "start": "pnpm --filter webview-debug start"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0"
+  }
+}
