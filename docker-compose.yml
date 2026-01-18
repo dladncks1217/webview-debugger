@@ -15,6 +15,27 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
+    networks:
+      - webview-debug-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: webview-debug-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - webview-debug-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  webview-debug-network:
+    driver: bridge
 
 volumes:
   redis-data:

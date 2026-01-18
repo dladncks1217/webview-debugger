@@ -527,7 +527,7 @@
 
       debugButton.addEventListener("click", async () => {
         const sessionIdToCopy = currentSessionId || data.sessionId;
-        const debugUrl = `http://localhost:3001/devtools/${sessionIdToCopy}`;
+        const debugUrl = `${sessionIdToCopy}`;
 
         navigator.clipboard.writeText(debugUrl);
       });
@@ -606,7 +606,7 @@
 
       debugButton.addEventListener("click", async () => {
         const sessionIdToCopy = currentSessionId || data.sessionId;
-        const debugUrl = `http://localhost:3001/devtools/${sessionIdToCopy}`;
+        const debugUrl = `${sessionIdToCopy}`;
 
         navigator.clipboard.writeText(debugUrl);
       });
